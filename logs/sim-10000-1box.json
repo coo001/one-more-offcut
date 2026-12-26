@@ -1,0 +1,76 @@
+{
+ "label": "simulated",
+ "trials": 10000,
+ "seed": 20261225,
+ "birdhouses": 1,
+ "distribution": "boards per pile uniform 3..6; each board uniform 4..36 in in 1/8 in steps; parts = 1 x NestWatch 3/4 in birdhouse (6 parts, 52 3/4 in each); kerf 1/8 in",
+ "pilesWithEnoughTotalLength": 8953,
+ "fitAsIs": 8492,
+ "blockedDespiteEnoughLength": 461,
+ "blockedPct": 5.1,
+ "undecided": 0,
+ "blockedFixedByOneBoard": 461,
+ "fixedPct": 100,
+ "shortestFixIsOnePartLength": 445,
+ "shortestFixIsOnePartPct": 96.5,
+ "fixedBySwap": 461,
+ "fixedByAdd": 461,
+ "swapVsAdd": {
+  "swapShorter": 0,
+  "same": 299,
+  "addShorter": 162
+ },
+ "bestBoardIn": {
+  "min": "4",
+  "median": "8¼",
+  "max": "18⅛"
+ },
+ "examples": [
+  {
+   "boards": [
+    "27⅛",
+    "6¾",
+    "20⅜"
+   ],
+   "best": "8¼"
+  },
+  {
+   "boards": [
+    "15⅝",
+    "6⅝",
+    "11⅜",
+    "15",
+    "14⅝"
+   ],
+   "best": "8¼"
+  },
+  {
+   "boards": [
+    "17¼",
+    "13⅜",
+    "24¼"
+   ],
+   "best": "8¼"
+  },
+  {
+   "boards": [
+    "6⅛",
+    "14⅜",
+    "9",
+    "4",
+    "14⅝",
+    "9⅞"
+   ],
+   "best": "8¼"
+  },
+  {
+   "boards": [
+    "20",
+    "22⅞",
+    "7¾",
+    "7⅜"
+   ],
+   "best": "8¼"
+  }
+ ]
+}

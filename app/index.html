@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One More Offcut · birdhouse cut check</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top">
+  <div class="kicker">NEST BOX WORKSHOP &nbsp; / &nbsp; CUT PLANNER</div>
+  <h1>One More Offcut</h1>
+  <p class="lede">Check the bin before opening a new 6-foot board. Find the shortest piece to add or swap.</p>
+</header>
+
+<main>
+  <section class="sheet" id="inv-sec" aria-labelledby="inv-h">
+    <h2 id="inv-h"><span class="step">1</span> Offcuts on hand</h2>
+    <p class="hint">Same stock for every board: ¾ × 5½ in (a 1×6), square ends. Lengths in inches, ⅛ in steps: <code>24</code>, <code>8 1/8</code>, <code>8⅛</code>.</p>
+    <div class="examples" role="group" aria-label="Load an example pile">
+      <button type="button" data-example="ex1">24 / 24 / 8⅛</button>
+      <button type="button" data-example="ex3">8 boards · 3 boxes</button>
+      <button type="button" data-example="clear">Blank</button>
+    </div>
+    <div class="lesson">
+      <strong>Reuse the leftovers</strong> · derived example
+      <p>One 72 in board − 52¾ in of parts − six ⅛ in cuts leaves <b>18½ in</b>. Can the scraps make two more boxes?</p>
+      <div class="examples" role="group" aria-label="Calculated leftovers from the NestWatch plan">
+        <button data-example="source">1 × 72</button>
+        <button data-example="five">5 × 18½</button>
+        <button data-example="six">6 × 18½</button>
+      </div>
+    </div>
+    <table class="stock">
+      <thead><tr><th scope="col">Board</th><th scope="col">Length (in)</th><th scope="col">Source</th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
+      <tbody id="boards"></tbody>
+    </table>
+    <p id="duplicates" class="hint"></p>
+    <button type="button" id="add-board" class="quiet">+ board</button> <span class="hint" id="board-cap" aria-live="polite"></span>
+
+    <div class="plan">
+      <label for="plan-text">Cut list (one part per line: name, length)</label>
+      <textarea id="plan-text" rows="6" spellcheck="false"></textarea>
+      <p class="hint" id="plan-src">NestWatch birdhouse for ¾ in lumber, <a href="https://academics.lmu.edu/media/lmuacademics/cures/urbanecolab/module11/Cornell_Nest_Watch_Curriculum_2018.pdf#page=13">Cornell Lab NestWatch curriculum (2018 edition), cut list p. 11</a>.</p>
+      <p class="hint" id="plan-warn" aria-live="polite"></p>
+      <label for="box-count">Birdhouses to cut</label>
+      <select id="box-count"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+      <span class="hint" id="part-count"></span>
+    </div>
+  </section>
+
+  <section class="sheet" id="chk-sec" aria-labelledby="chk-h" aria-live="polite">
+    <h2 id="chk-h"><span class="step">2</span> Check</h2>
+    <div id="totals"></div>
+    <div id="verdict"></div>
+    <div id="yield"></div>
+    <div id="undo" hidden><button id="back-btn">Back to before</button> Restore the original job</div>
+    <div id="compare" class="compare"></div>
+    <div id="drawing" class="drawing"></div>
+  </section>
+
+  <section class="sheet" id="fix-sec" aria-labelledby="fix-h" hidden>
+    <h2 id="fix-h"><span class="step">3</span> Fix it with one board</h2>
+    <p class="hint">Each row changes one board. A range means the search stopped before proving the minimum.</p>
+    <table class="fix">
+      <thead><tr><th scope="col">Option</th><th scope="col">Shortest board</th><th scope="col">What goes on it</th><th scope="col"><span class="sr">Try</span></th></tr></thead>
+      <tbody id="fix-rows"></tbody>
+    </table>
+  </section>
+
+  <section class="sheet" id="proof-sec" aria-labelledby="proof-h" hidden>
+    <h2 id="proof-h"><span class="step" id="proof-step">4</span> Cut sheet and proof</h2>
+    <p id="sheet-context"></p><button id="print-sheet">Print cut sheet</button>
+    <table class="proof">
+      <thead><tr><th scope="col">Board</th><th scope="col">Parts</th><th scope="col">Saw kerf</th><th scope="col">Left over</th><th scope="col">= Board</th></tr></thead>
+      <tbody id="proof-rows"></tbody>
+    </table>
+    <p id="shorter" class="shorter"></p>
+  </section>
+
+  <section class="sheet" id="log-sec" aria-labelledby="log-h">
+    <h2 id="log-h">Bin log</h2>
+    <p class="hint">Record your plan and what happened at the bin. Copy the line into your notes. It stays on this page.</p>
+    <div class="log-grid">
+      <label for="log-plan">Before checking, I was going to cut from</label>
+      <input id="log-plan" placeholder="e.g. a new 6 ft 1×6">
+      <label for="log-found">Found a piece that long in the bin?</label>
+      <select id="log-found"><option>not yet</option><option>yes</option><option>no</option></select>
+      <label for="log-opened">Opened a new board in the end?</label>
+      <select id="log-opened"><option>not yet</option><option>no</option><option>yes</option></select>
+    </div>
+    <p><button type="button" id="log-copy">Make the log line</button></p>
+    <label class="sr" for="log-out">Log line</label>
+    <textarea id="log-out" rows="5" readonly></textarea>
+  </section>
+
+  <section class="sheet notes" aria-labelledby="how-h">
+    <h2 id="how-h">How the numbers work</h2>
+    <ul>
+      <li>Saw kerf is ⅛ in per cut (this tool's assumption; the plan drawing has none). n parts from one board need n − 1 cuts between them, plus one end cut if wood is left.</li>
+      <li>Parts of the same length are interchangeable, so the checker counts how many of each length every board can take and tries every combination, board by board. For the NestWatch cut list (up to 4 boxes = 1,625 count states) the answer is exact. A custom cut list with many different lengths can go past 300,000 states; then a limited search is used and the page can say "Can't tell".</li>
+      <li>The reason sentences leave the kerf out, so each one is a floor: if it fails without kerf, it fails with kerf too.</li>
+      <li>Try creates a proposal. Confirm a piece by choosing measured after checking its length. Only measured stock can support the claim that no new board is needed. Changing a length clears its measurement.</li>
+      <li id="sim-note">Simulated, not measured (random piles, boards 4 to 36 in, seed 20261225): for one birdhouse, 461 of 8,953 piles with enough wood still could not make it, and 96.5% of those only needed one part's length. For three birdhouses, 415 of 1,392 were blocked and 139 of the shortest fixes differed from every single part length. The 17⅜ example is hand-picked; the longest fix in that sample was 16⅝.</li>
+    </ul>
+    <p class="hint">Straight, sound boards only. Inspect for knots and splits. No field trials or measured savings yet.</p>
+  </section>
+</main>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <pattern id="short-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#f6d6cf"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#a3261b" stroke-width="2.2"/>
+    </pattern>
+  </defs>
+</svg>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+
+> one-more-offcut@0.4.0 test
+> node --test test/fixed.test.js test/property.test.js test/ui-state.test.js
+
+8-board add row: 17⅜ bb: min 17⅜
+✔ 72 in board: fits, 18½ in left (1.184083ms)
+✔ 36 / 36: fits (0.178542ms)
+✔ 27 / 27: fits (0.203333ms)
+✔ 24 / 24: no; swap 30⅝ each, add 8¼ (1.479083ms)
+✔ 22 / 24: no; swap A 30⅝, B 31⅜, add 9 (0.962125ms)
+✔ 24 / 24 / 8⅛: no; swap A·B 26½, C 8¼; add 8¼; reason rule c (0.587792ms)
+✔ 24 / 24 / 8¼ fits with C used whole; 8⅜ fits with an end cut (0.14625ms)
+✔ 53⅜ fits with 0 left; 53¼ does not (swap 53⅜, add 4) (0.114292ms)
+✔ 18 / 18 / 18: no; swap 18⅛ each, add 9 (0.135ms)
+✔ bad inputs are rejected (0.180834ms)
+✔ same input gives the same layout (0.085875ms)
+✔ branch and bound gives the same fix table on every fixed input (1.637834ms)
+✔ 8 boards, 3 birdhouses: add row is offered and is the shortest (382.42375ms)
+✔ 22 different lengths: same pile in either order fits; undecided is never shown as no (100.141166ms)
+✔ search stopped early: a reason rule still proves no; without one the result stays undecided (0.156125ms)
+✔ 8 boards, 3 birdhouses: add 17⅜, best swap 21½ (4.432292ms)
+✔ Derived stock: 1 × 72, 1 box(es), fits (0.219291ms)
+✔ Derived stock: 2 × 18½, 1 box(es), add 17⅜ or swap 35⅛ (0.294791ms)
+✔ Derived stock: 3 × 18½, 1 box(es), fits (0.049917ms)
+✔ Derived stock: 5 × 18½, 2 box(es), add 16⅝ or swap 34⅜ (2.638125ms)
+✔ Derived stock: 6 × 18½, 2 box(es), fits (0.116708ms)
+✔ Derived stock: 8 × 18½, 3 box(es), add 16⅝ or swap 34⅛ (14.055ms)
+✔ oversized numeric strings cannot produce a NaN length (0.081208ms)
+✔ check() agrees with oracle and layouts are valid (wide, dp) (67.338167ms)
+✔ reason sentences are only given for impossible stock, and their numbers hold (wide) (18.627958ms)
+✔ fix table minimums equal oracle for add and swap (wide, dp) (251.000208ms)
+✔ check() agrees with oracle and layouts are valid (wide, bb) (23.964792ms)
+✔ fix table minimums equal oracle for add and swap (wide, bb) (278.907625ms)
+✔ check() agrees with oracle and layouts are valid (tight, dp) (47.282084ms)
+✔ reason sentences are only given for impossible stock, and their numbers hold (tight) (21.131333ms)
+✔ fix table minimums equal oracle for add and swap (tight, dp) (155.264542ms)
+✔ check() agrees with oracle and layouts are valid (tight, bb) (15.391833ms)
+✔ fix table minimums equal oracle for add and swap (tight, bb) (299.691167ms)
+✔ greedy pre-check: any layout it returns is valid and real (9.506875ms)
+✔ monotone: if a board of L works, L + 1/8 works too (191.609709ms)
+✔ search limit: undecided rows never show a minimum, brackets contain the truth (197.744375ms)
+✔ dp and branch and bound agree on full-size NestWatch jobs (557.453833ms)
+ℹ engine comparison: 1666 jobs, 9 skipped (branch and bound undecided), 1657 compared; 8 boards x 4 birdhouses: 41 jobs, 35 compared
+✔ swap C to 8¼, then edit A: no "No new board needed" while C is only proposed (2.62375ms)
+✔ once the proposed board is marked measured, no new board is needed (0.204416ms)
+✔ if the boards you own fit on their own, the proposed board is called unnecessary (0.222666ms)
+✔ 8 boards, 3 birdhouses: add 17⅜ makes board I; at 4 birdhouses no tenth board is offered (14.223333ms)
+✔ letters never print undefined (0.086708ms)
+✔ the "is L the shortest?" line is tied to the exact job it was tried on (0.1025ms)
+✔ Try keeps the replaced board so Back and the owned pile can be rebuilt (0.354625ms)
+✔ Try add I, switch to four boxes, swap I, then return to three boxes (6.630667ms)
+✔ two swaps on C preserve the first physical board (0.148583ms)
+✔ retagging a suggestion cannot confirm it without measurement (0.140709ms)
+✔ alternate spellings flag duplicates without merging physical boards (0.09825ms)
+✔ examples and unverified input cannot certify a physical bin (0.056833ms)
+✔ yield counts complete boxes and caps the answer at four (17.914333ms)
+ℹ tests 50
+ℹ suites 0
+ℹ pass 50
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2184.58175

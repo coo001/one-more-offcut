@@ -1,0 +1,26 @@
+{
+ "engine": "count-dp",
+ "count": 1000,
+ "seed": 20261225,
+ "boardRangeIn": [
+  4,
+  48
+ ],
+ "parts": 24,
+ "boards": 8,
+ "node": "v24.18.0",
+ "check": {
+  "possible": 376,
+  "impossible": 624,
+  "undecided": 0
+ },
+ "fixTables": 624,
+ "fixTablesWithUndecidedRow": 0,
+ "fixRows": 5616,
+ "fixRowsUndecided": 0,
+ "ms": {
+  "p50": 6.9,
+  "p95": 14.2,
+  "max": 17.9
+ }
+}

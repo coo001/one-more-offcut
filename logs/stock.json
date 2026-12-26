@@ -1,0 +1,124 @@
+[
+  {
+    "stock_eighths": [
+      576
+    ],
+    "boxes": 1,
+    "fits": true
+  },
+  {
+    "stock_eighths": [
+      192,
+      192,
+      65
+    ],
+    "boxes": 1,
+    "fits": false,
+    "action": "swap C",
+    "length_eighths": 66,
+    "at_length": true,
+    "shorter": false
+  },
+  {
+    "stock_eighths": [
+      240,
+      240,
+      192,
+      192,
+      144,
+      96,
+      72,
+      64
+    ],
+    "boxes": 3,
+    "fits": false,
+    "action": "add",
+    "length_eighths": 139,
+    "at_length": true,
+    "shorter": false
+  },
+  {
+    "stock_eighths": [
+      240,
+      240,
+      192,
+      192,
+      144,
+      96,
+      72,
+      64
+    ],
+    "boxes": 3,
+    "fits": false,
+    "action": "swap H",
+    "length_eighths": 172,
+    "at_length": true,
+    "shorter": false
+  },
+  {
+    "stock_eighths": [
+      148,
+      148
+    ],
+    "boxes": 1,
+    "fits": false,
+    "action": "add",
+    "length_eighths": 139,
+    "at_length": true,
+    "shorter": false
+  },
+  {
+    "stock_eighths": [
+      148,
+      148,
+      148
+    ],
+    "boxes": 1,
+    "fits": true
+  },
+  {
+    "stock_eighths": [
+      148,
+      148,
+      148,
+      148,
+      148
+    ],
+    "boxes": 2,
+    "fits": false,
+    "action": "add",
+    "length_eighths": 133,
+    "at_length": true,
+    "shorter": false
+  },
+  {
+    "stock_eighths": [
+      148,
+      148,
+      148,
+      148,
+      148,
+      148
+    ],
+    "boxes": 2,
+    "fits": true
+  },
+  {
+    "stock_eighths": [
+      148,
+      148,
+      148,
+      148,
+      148,
+      148,
+      148,
+      148
+    ],
+    "boxes": 3,
+    "fits": false,
+    "action": "add",
+    "length_eighths": 133,
+    "at_length": true,
+    "shorter": false
+  }
+]

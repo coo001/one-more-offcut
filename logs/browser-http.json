@@ -1,0 +1,52 @@
+{
+  "browser": "159.0.8154.6",
+  "delivery": "http",
+  "checks": [
+    "spare but blocked",
+    "C takes roof",
+    "edit clears old proof",
+    "eight boards",
+    "machine proof",
+    "nested swap proposed",
+    "nested swap simulated",
+    "nested swap not set",
+    "nested swap example",
+    "restore full job",
+    "six cuts",
+    "six leftovers",
+    "one now",
+    "plan smaller batch",
+    "five leftovers",
+    "trial log and invalidation",
+    "duplicate warning",
+    "user confirmation",
+    "length edit invalidates measurement",
+    "mobile ex1",
+    "mobile ex3",
+    "mobile five",
+    "mobile six"
+  ],
+  "axe": [
+    {
+      "name": "first",
+      "violations": []
+    },
+    {
+      "name": "swap",
+      "violations": []
+    },
+    {
+      "name": "eight",
+      "violations": []
+    },
+    {
+      "name": "derived",
+      "violations": []
+    },
+    {
+      "name": "invalid input",
+      "violations": []
+    }
+  ],
+  "errors": []
+}

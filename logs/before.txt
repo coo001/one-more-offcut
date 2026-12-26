@@ -1,0 +1,97 @@
+✔ swap C to 8¼, then edit A: no "No new board needed" while C is only proposed (2.330041ms)
+✔ once the proposed board is marked measured, no new board is needed (0.086584ms)
+✔ if the boards you own fit on their own, the proposed board is called unnecessary (0.132291ms)
+✔ 8 boards, 3 birdhouses: add 17⅜ makes board I; at 4 birdhouses no tenth board is offered (13.299959ms)
+✔ letters never print undefined (0.070042ms)
+✔ the "is L the shortest?" line is tied to the exact job it was tried on (0.091875ms)
+✔ Try keeps the replaced board so Back and the owned pile can be rebuilt (0.363375ms)
+✖ Try add I, switch to four boxes, swap I, then return to three boxes (6.790417ms)
+✖ two swaps on C preserve the first physical board (0.372375ms)
+✖ retagging a suggestion cannot confirm it without measurement (0.122792ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 7
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57.199625
+
+✖ failing tests:
+
+test at test/ui-state.test.js:96:1
+✖ Try add I, switch to four boxes, swap I, then return to three boxes (6.790417ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /no new board/i. Input:
+  
+  'All 18 parts come out of these 9 boards. The boards you actually have fit everything on their own, so no new board is needed.'
+  
+      at TestContext.<anonymous> (test/ui-state.test.js:102:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'All 18 parts come out of these 9 boards. The boards you actually have fit everything on their own, so no new board is needed.',
+    expected: /no new board/i,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at test/ui-state.test.js:106:1
+✖ two swaps on C preserve the first physical board (0.372375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      {
+        len: '24',
+        tag: 'measured'
+      },
+  ...
+      {
+  +     len: '8 1/4',
+  +     tag: 'proposed'
+  -     len: '8 1/8',
+  -     tag: 'measured'
+      }
+    ]
+  
+      at TestContext.<anonymous> (test/ui-state.test.js:110:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { len: '24', tag: 'measured' }, { len: '24', tag: 'measured' }, { len: '8 1/4', tag: 'proposed' } ],
+    expected: [ { len: '24', tag: 'measured' }, { len: '24', tag: 'measured' }, { len: '8 1/8', tag: 'measured' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/ui-state.test.js:114:1
+✖ retagging a suggestion cannot confirm it without measurement (0.122792ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /no new board/i. Input:
+  
+  'All 18 parts come out of these 9 boards. No new board needed.'
+  
+      at TestContext.<anonymous> (test/ui-state.test.js:119:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'All 18 parts come out of these 9 boards. No new board needed.',
+    expected: /no new board/i,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }

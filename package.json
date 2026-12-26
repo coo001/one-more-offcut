@@ -1,0 +1,22 @@
+{
+  "name": "one-more-offcut",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Checks whether offcut boards can yield a birdhouse cut list and finds the shortest single board to add or swap in, to the 1/8 inch.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/fixed.test.js test/property.test.js test/ui-state.test.js",
+    "bench": "node sim/bench.mjs 1000 20261225",
+    "sim": "node sim/simulate.mjs 10000 20261225",
+    "serve": "python3 -m http.server 8137 --bind 127.0.0.1",
+    "offline": "node sim/offline.mjs",
+    "browser": "node test/browser.cjs"
+  },
+  "devDependencies": {
+    "fast-check": "5.0.1"
+  },
+  "overrides": {
+    "pure-rand": "8.4.2"
+  }
+}

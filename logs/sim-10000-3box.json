@@ -1,0 +1,93 @@
+{
+ "label": "simulated",
+ "trials": 10000,
+ "seed": 20261225,
+ "birdhouses": 3,
+ "distribution": "boards per pile uniform 3..8; each board uniform 4..36 in in 1/8 in steps; parts = 3 x NestWatch 3/4 in birdhouse (6 parts, 52 3/4 in each); kerf 1/8 in",
+ "pilesWithEnoughTotalLength": 1392,
+ "fitAsIs": 977,
+ "blockedDespiteEnoughLength": 415,
+ "blockedPct": 29.8,
+ "undecided": 0,
+ "blockedFixedByOneBoard": 415,
+ "fixedPct": 100,
+ "shortestFixIsOnePartLength": 276,
+ "shortestFixIsOnePartPct": 66.5,
+ "fixedBySwap": 415,
+ "fixedByAdd": 415,
+ "swapVsAdd": {
+  "swapShorter": 0,
+  "same": 17,
+  "addShorter": 398
+ },
+ "bestBoardIn": {
+  "min": "4",
+  "median": "8⅛",
+  "max": "16⅝"
+ },
+ "examples": [
+  {
+   "boards": [
+    "6¾",
+    "6½",
+    "21⅞",
+    "5⅜",
+    "24",
+    "34",
+    "27⅝",
+    "33"
+   ],
+   "best": "16⅝"
+  },
+  {
+   "boards": [
+    "21⅛",
+    "24¾",
+    "14",
+    "24⅛",
+    "35½",
+    "11⅜",
+    "22⅞",
+    "7¾"
+   ],
+   "best": "12⅜"
+  },
+  {
+   "boards": [
+    "19⅞",
+    "25¼",
+    "32½",
+    "28⅝",
+    "35¼",
+    "20"
+   ],
+   "best": "8⅛"
+  },
+  {
+   "boards": [
+    "26⅝",
+    "18⅛",
+    "10¾",
+    "27⅛",
+    "22",
+    "13¾",
+    "21⅛",
+    "24⅜"
+   ],
+   "best": "4"
+  },
+  {
+   "boards": [
+    "21⅞",
+    "8⅜",
+    "10¼",
+    "12¼",
+    "22",
+    "36",
+    "16⅛",
+    "32"
+   ],
+   "best": "9"
+  }
+ ]
+}
